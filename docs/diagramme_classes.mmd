@@ -1,0 +1,86 @@
+classDiagram
+  direction TB
+  class application {
+    -afficheur& d_afficheur
+    +lancer()
+  }
+  class maquette {
+    -string d_formation
+    -semestre d_semestres[2]
+    +ajouterUE(numeroSemestre, ue)
+    +retirerUE(numeroSemestre, code)
+    +contientUE(numeroSemestre, code) bool
+  }
+  class semestre {
+    -int d_numero
+    -vector~unique_ptr~ue~~ d_ues
+    +ajouterUE(ue)
+    +retirerUE(code)
+    +volumeHoraire() volumeHoraire
+  }
+  class ue {
+    <<abstract>>
+    -string d_code
+    -string d_intitule
+    -int d_ects
+    -double d_coefficient
+    +volumeHoraire()* volumeHoraire
+  }
+  class ueSimple {
+    -volumeHoraire d_volumeHoraire
+    +volumeHoraire() volumeHoraire
+  }
+  class ueComposee {
+    -vector~ecue~ d_matieres
+    +ajouterMatiere(ecue)
+    +volumeHoraire() volumeHoraire
+  }
+  class ueAChoix {
+    -vector~unique_ptr~ue~~ d_choix
+    +ajouterChoix(ue)
+    +volumeHoraire() volumeHoraire
+  }
+  class ecue {
+    -string d_intitule
+    -double d_coefficient
+    -volumeHoraire d_volumeHoraire
+  }
+  class volumeHoraire {
+    -int d_ci
+    -int d_cm
+    -int d_td
+    -int d_tp
+    +operator+(volumeHoraire) volumeHoraire
+    +maximumParType(volumeHoraire) volumeHoraire
+  }
+  class afficheur {
+    <<abstract>>
+    +afficher(maquette)*
+  }
+  class afficheurTexte {
+    +afficher(maquette)
+  }
+  class afficheurHTML {
+    +afficher(maquette)
+  }
+  class lecteurMaquette {
+    +lire(istream) maquette
+  }
+  class ecrivainMaquette {
+    +ecrire(ostream, maquette)
+  }
+  application --> maquette
+  application --> afficheur
+  application ..> lecteurMaquette
+  application ..> ecrivainMaquette
+  maquette *-- "2" semestre
+  semestre *-- "0..*" ue
+  ue <|-- ueSimple
+  ue <|-- ueComposee
+  ue <|-- ueAChoix
+  ueComposee *-- "1..*" ecue
+  ueAChoix *-- "2..*" ue
+  ueSimple *-- volumeHoraire
+  ecue *-- volumeHoraire
+  afficheur <|-- afficheurTexte
+  afficheur <|-- afficheurHTML
