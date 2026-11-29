@@ -34,9 +34,11 @@
 			<Add option="-Wall" />
 			<Add option="-fexceptions" />
 		</Compiler>
-		<Unit filename="volumeHoraire.h" />
 		<Unit filename="main.cpp" />
+		<Unit filename="ue.cpp" />
+		<Unit filename="ue.h" />
 		<Unit filename="volumeHoraire.cpp" />
+		<Unit filename="volumeHoraire.h" />
 		<Extensions>
 			<lib_finder disable_auto="1" />
 		</Extensions>
