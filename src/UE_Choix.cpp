@@ -1,0 +1,31 @@
+#include "UE_Choix.h"
+
+
+UE_Choix::UE_Choix(const std::string& code, const std::string& intitule, int ects, double coefficient):
+    ue{code, intitule, ects, coefficient}
+{}
+
+void UE_Choix::ajouter(std::unique_ptr<ue> choix)
+{
+    if(choix != nullptr && choix->ects() == ects());//Vérifie si l'UE est conforme et existe
+    d_choix.push_back(std::move(choix));
+}
+
+int UE_Choix::nombreDeChoix() const
+{
+    return static_cast<int>(d_choix.size());
+}
+
+const ue& UE_Choix::choix(int indice) const
+{
+    if(indice >= 0 && indice < nombreDeChoix());//vérifi si l'indice est valide
+    return *d_choix[indice];
+}
+
+volumeHoraire UE_Choix::heures() const
+{
+    volumeHoraire resultat{};
+    for (const auto& u : d_choix)
+        resultat = resultat.maximumParType(u->heures());
+    return resultat;
+}
