@@ -4,8 +4,6 @@
 #include <string>
 #include <vector>
 #include "ue.h"
-
- #include "ueComposee.h"
 #include "ecue.h"
 #include "volumeHoraire.h"
 
