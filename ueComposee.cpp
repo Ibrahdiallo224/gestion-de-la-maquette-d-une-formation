@@ -17,7 +17,7 @@ volumeHoraire ueComposee::heures() const
 
     for (const ecue& matiere : d_matieres)
     {
-        total = total + matiere.volumeHoraireEcue();
+        total = total + matiere.heures();
     }
 
     return total;

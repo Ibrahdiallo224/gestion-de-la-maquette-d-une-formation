@@ -20,8 +20,7 @@ public:
     double coefficient() const;
 
     // Volume horaire de la matière.
-
-    volumeHoraire volumeHoraireEcue() const;
+   volumeHoraire heures() const;
 
 private:
     std::string d_intitule;
