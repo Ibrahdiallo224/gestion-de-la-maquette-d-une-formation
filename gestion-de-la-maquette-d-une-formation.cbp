@@ -34,11 +34,15 @@
 			<Add option="-Wall" />
 			<Add option="-fexceptions" />
 		</Compiler>
+		<Unit filename="ecue.cpp" />
+		<Unit filename="ecue.h" />
 		<Unit filename="main.cpp" />
 		<Unit filename="ueSimple.cpp" />
 		<Unit filename="ueSimple.h" />
 		<Unit filename="ue.cpp" />
 		<Unit filename="ue.h" />
+		<Unit filename="ueComposee.cpp" />
+		<Unit filename="ueComposee.h" />
 		<Unit filename="volumeHoraire.cpp" />
 		<Unit filename="volumeHoraire.h" />
 		<Extensions>
