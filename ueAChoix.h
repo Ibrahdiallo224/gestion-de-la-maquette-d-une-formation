@@ -1,5 +1,5 @@
-#ifndef UE_CHOIX_H
-#define UE_CHOIX_H
+#ifndef UEACHOIX_H
+#define UEACHOIX_H
 
 #include <memory>
 #include <vector>
@@ -13,14 +13,14 @@
  * - Les heures de l'UE à choix sont, type par type, le maximum des heures
  *   des UE qu'elle contient.
  */
-class UE_Choix : public ue
+class ueAChoix : public ue
 {
     public:
-    UE_Choix(const std::string& code, const std::string& intitule, int ects, double coefficient);
+    ueAChoix(const std::string& code, const std::string& intitule, int ects, double coefficient);
 
     // Ajoute une UE au choix (l'UE à choix en devient propriétaire).
     // Précondition : l'UE ajoutée a le même nombre d'ECTS que l'UE à choix.
-    void ajouteUE(std::unique_ptr<ue> choix);
+    void ajouterChoix(std::unique_ptr<ue> choix);
 
     int nombreDeChoix() const;
     const ue& choix(int indice) const;
@@ -34,4 +34,4 @@ class UE_Choix : public ue
 
 
 
-#endif // UE_CHOIX_H
+#endif // UEACHOIX_H

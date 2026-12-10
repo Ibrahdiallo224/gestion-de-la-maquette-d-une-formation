@@ -1,30 +1,30 @@
-#include "UE_Choix.h"
+#include "ueAChoix.h"
 #include <cassert>
 
 
-UE_Choix::UE_Choix(const std::string& code, const std::string& intitule, int ects, double coefficient):
+ueAChoix::ueAChoix(const std::string& code, const std::string& intitule, int ects, double coefficient):
     ue{code, intitule, ects, coefficient}
 {}
 
-void UE_Choix::ajouteUE(std::unique_ptr<ue> choix)
+void ueAChoix::ajouterChoix(std::unique_ptr<ue> choix)
 {
     //Vérifie si l'UE est conforme et existe avant de l'ajouter
     assert(choix != nullptr && choix->ects() == ects());
     d_choix.push_back(std::move(choix));
 }
 
-int UE_Choix::nombreDeChoix() const
+int ueAChoix::nombreDeChoix() const
 {
     return static_cast<int>(d_choix.size());
 }
 
-const ue& UE_Choix::choix(int indice) const
+const ue& ueAChoix::choix(int indice) const
 {
     assert(indice >= 0 && indice < nombreDeChoix()); //vérifie si l'indice est valide
     return *d_choix[indice];
 }
 
-volumeHoraire UE_Choix::heures() const
+volumeHoraire ueAChoix::heures() const
 {
     volumeHoraire resultat{};
     for (const auto& u : d_choix)
