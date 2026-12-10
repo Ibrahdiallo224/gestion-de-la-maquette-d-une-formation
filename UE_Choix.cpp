@@ -1,4 +1,5 @@
 #include "UE_Choix.h"
+#include <cassert>
 
 
 UE_Choix::UE_Choix(const std::string& code, const std::string& intitule, int ects, double coefficient):
@@ -7,7 +8,8 @@ UE_Choix::UE_Choix(const std::string& code, const std::string& intitule, int ect
 
 void UE_Choix::ajouteUE(std::unique_ptr<ue> choix)
 {
-    if(choix != nullptr && choix->ects() == ects());//Vérifie si l'UE est conforme et existe
+    //Vérifie si l'UE est conforme et existe avant de l'ajouter
+    assert(choix != nullptr && choix->ects() == ects());
     d_choix.push_back(std::move(choix));
 }
 
@@ -18,7 +20,7 @@ int UE_Choix::nombreDeChoix() const
 
 const ue& UE_Choix::choix(int indice) const
 {
-    if(indice >= 0 && indice < nombreDeChoix());//vérifi si l'indice est valide
+    assert(indice >= 0 && indice < nombreDeChoix()); //vérifie si l'indice est valide
     return *d_choix[indice];
 }
 
