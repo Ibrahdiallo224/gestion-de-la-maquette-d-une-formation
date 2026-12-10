@@ -34,6 +34,8 @@
 			<Add option="-Wall" />
 			<Add option="-fexceptions" />
 		</Compiler>
+		<Unit filename="UE_Choix.cpp" />
+		<Unit filename="UE_Choix.h" />
 		<Unit filename="main.cpp" />
 		<Unit filename="ue.cpp" />
 		<Unit filename="ue.h" />
