@@ -34,6 +34,8 @@
 			<Add option="-Wall" />
 			<Add option="-fexceptions" />
 		</Compiler>
+		<Unit filename="ueAChoix.cpp" />
+		<Unit filename="ueAChoix.h" />
 		<Unit filename="ecue.cpp" />
 		<Unit filename="ecue.h" />
 		<Unit filename="main.cpp" />
