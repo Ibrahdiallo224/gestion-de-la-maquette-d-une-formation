@@ -1,6 +1,8 @@
 #include <iostream>
 #include <string>
 #include "volumeHoraire.h"
+#include "ecue.h"
+#include "ueComposee.h"
 
 
 using namespace std;
@@ -16,7 +18,7 @@ void afficher(const ecue& matiere)
 {
     cout << "ECUE " << matiere.intitule()
         << " (coefficient " << matiere.coefficient() << ")\n";
-    afficher("  Heures", matiere.volumeHoraireEcue());
+    afficher("  Heures", matiere.heures());
 }
 
 void afficher(const ueComposee& u)
@@ -53,7 +55,7 @@ void testEcueEtueComposee()
     afficher(uecomp);
 
     cout << "\nVia une reference vers ue :\n";
-     ue base = uecomp;
+     const ue& base = uecomp;
     afficher("  Heures", base.heures());
 }
 
@@ -66,4 +68,5 @@ int main()
     afficher("Espagnol", espagnol);
     afficher("Somme", allemand + espagnol);
     afficher("Maximum", allemand.maximumParType(espagnol));
+    testEcueEtueComposee();
 }
