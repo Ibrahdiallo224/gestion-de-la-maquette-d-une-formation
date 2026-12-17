@@ -35,13 +35,10 @@
 			<Add option="-fexceptions" />
 		</Compiler>
 		<Unit filename="main.cpp" />
-<<<<<<< HEAD
 		<Unit filename="ueSimple.cpp" />
 		<Unit filename="ueSimple.h" />
-=======
 		<Unit filename="ue.cpp" />
 		<Unit filename="ue.h" />
->>>>>>> 76fbdac1b39dbe7727c63f0a87d960cd406cc4d5
 		<Unit filename="volumeHoraire.cpp" />
 		<Unit filename="volumeHoraire.h" />
 		<Extensions>
