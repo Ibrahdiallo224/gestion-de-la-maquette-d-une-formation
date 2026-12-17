@@ -16,7 +16,7 @@ double ecue::coefficient() const
     return d_coefficient;
 }
 
-volumeHoraire ecue::volumeHoraireEcue() const
+volumeHoraire ecue::heures() const
 {
     return d_volumeHoraire;
 }
