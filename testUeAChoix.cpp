@@ -8,10 +8,10 @@
 
 void verifierHeures(const volumeHoraire& v, int ci, int cm, int td, int tp)
 {
-        CHECK(v.heuresCI() == ci);
-        CHECK(v.heuresCM() == cm);
-        CHECK(v.heuresTD() == td);
-        CHECK(v.heuresTP() == tp);
+        REQUIRE_EQ(v.heuresCI(), ci);
+        REQUIRE_EQ(v.heuresCM(), cm);
+        REQUIRE_EQ(v.heuresTD(), td);
+        REQUIRE_EQ(v.heuresTP(), tp);
 }
 
 
@@ -33,10 +33,10 @@ std::unique_ptr<ue> creerUeComposee(const std::string& code, const volumeHoraire
 TEST_CASE("On construit une ue a choix") {
     ueAChoix u{"LANG", "Langues", 3, 1.5};
 
-    CHECK(u.code() == "LANG");
-    CHECK(u.intitule() == "Langues");
-    CHECK(u.ects() == 3);
-    CHECK(u.coefficient() == doctest::Approx(1.5));
+    REQUIRE_EQ(u.code(), "LANG");
+    REQUIRE_EQ(u.intitule(), "Langues");
+    REQUIRE_EQ(u.ects(), 3);
+    REQUIRE_EQ(u.coefficient(), doctest::Approx(1.5));
 }
 
 TEST_CASE("On ajoute une UE au choix") {
@@ -45,13 +45,13 @@ TEST_CASE("On ajoute une UE au choix") {
     SUBCASE("La liste de choix est vide") {
         SUBCASE("On ajoute une UE simple") {
             u.ajouterChoix(creerUeSimple("S1", volumeHoraire{0, 10, 20, 0}));
-            CHECK(u.choix(0).code() == "S1");
+            REQUIRE_EQ(u.choix(0).code(), "S1");
             verifierHeures(u.heures(), 0, 10, 20, 0);
         }
 
         SUBCASE("On ajoute une UE composee") {
             u.ajouterChoix(creerUeComposee("C1", volumeHoraire{0, 5, 10, 0}, volumeHoraire{2, 5, 10, 15}));
-            CHECK(u.choix(0).code() == "C1");
+            REQUIRE_EQ(u.choix(0).code(), "C1");
             verifierHeures(u.heures(), 2, 10, 20, 15);
         }
     }
@@ -61,12 +61,12 @@ TEST_CASE("On ajoute une UE au choix") {
 
         SUBCASE("On ajoute une UE simple") {
                 u.ajouterChoix(creerUeSimple("S1", volumeHoraire{0, 5, 10, 0}));
-                CHECK(u.choix(1).code() == "S1");
+                REQUIRE_EQ(u.choix(1).code(), "S1");
 
         }
         SUBCASE("On ajoute une UE composée") {
             u.ajouterChoix(creerUeComposee("C1", volumeHoraire{0, 3, 6, 0}, volumeHoraire{0, 3, 6, 0}));
-            CHECK(u.choix(1).code() == "C1");
+            REQUIRE_EQ(u.choix(1).code(), "C1");
         }
     }
 }
@@ -76,16 +76,16 @@ TEST_CASE("Le nombre de choix dans l'UE à choix") {
 
     SUBCASE("La liste de choix est vide") {
         SUBCASE("Le nombre de choix dans une liste vide") {
-            CHECK(u.nombreDeChoix() == 0);
+            REQUIRE_EQ(u.nombreDeChoix(), 0);
         }
 
         SUBCASE("Le nombre de choix après ajout d'une UE simple dans une liste vide") {
             u.ajouterChoix(creerUeSimple("S1", volumeHoraire{0, 10, 20, 0}));
-            CHECK(u.nombreDeChoix() == 1);
+            REQUIRE_EQ(u.nombreDeChoix(), 1);
         }
-         SUBCASE("Le nombre de choix après ajout d'une UE composée dans une liste vide") {
+        SUBCASE("Le nombre de choix après ajout d'une UE composée dans une liste vide") {
             u.ajouterChoix(creerUeComposee("C1", volumeHoraire{0, 5, 10, 0}, volumeHoraire{2, 5, 10, 15}));
-            CHECK(u.nombreDeChoix() == 1);
+            REQUIRE_EQ(u.nombreDeChoix(), 1);
         }
     }
 
@@ -93,7 +93,7 @@ TEST_CASE("Le nombre de choix dans l'UE à choix") {
         u.ajouterChoix(creerUeSimple("S1", volumeHoraire{0, 10, 20, 0}));
         u.ajouterChoix(creerUeComposee("C1", volumeHoraire{0, 5, 10, 0}, volumeHoraire{2, 5, 10, 15}));
         u.ajouterChoix(creerUeSimple("S2", volumeHoraire{1, 1, 1, 1}));
-        CHECK(u.nombreDeChoix() == 3);
+        REQUIRE_EQ(u.nombreDeChoix(), 3);
     }
 }
 
@@ -103,8 +103,8 @@ TEST_CASE("Le renvoi d'une UE contenu dans une UE à choix") {
     ueAChoix u{"OPT", "Option", 3, 1.0};
     u.ajouterChoix(creerUeSimple("S1", volumeHoraire{0, 10, 20, 0}));
     u.ajouterChoix(creerUeSimple("S2", volumeHoraire{0, 5, 5, 0}));
-    CHECK(u.choix(0).code() == "S1");
-    CHECK(u.choix(1).code() == "S2");
+    REQUIRE_EQ(u.choix(0).code(), "S1");
+    REQUIRE_EQ(u.choix(1).code(), "S2");
 }
 
 
