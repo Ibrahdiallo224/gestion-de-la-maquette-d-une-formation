@@ -5,7 +5,7 @@ ueComposee::ueComposee(const std::string& code, const std::string& intitule, int
 {
 }
 
-void ueComposee::ajoutMatiere(const ecue& matiere)
+void ueComposee::ajouterMatiere(const ecue& matiere)
 {
     d_matieres.push_back(matiere);
 }

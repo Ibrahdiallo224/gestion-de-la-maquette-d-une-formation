@@ -14,7 +14,7 @@ public:
 
     ueComposee(const std::string& code, const std::string& intitule, int ects, double coefficient);
 
-    void ajoutMatiere(const ecue& matiere);
+    void ajouterMatiere(const ecue& matiere);
 
     // Somme des volumes horaires de toutes les matières
     volumeHoraire heures() const override;
