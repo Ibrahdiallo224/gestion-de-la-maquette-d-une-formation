@@ -42,15 +42,15 @@ void testEcueEtueComposee()
     cout << "UE sans matiere :\n";
     afficher(uecomp);
 
-    uecomp.ajouterMatiere(algo);
+    uecomp.ajoutMatiere(algo);
     cout << "\nApres ajout de Algorithmique (attendu : CI=1 CM=10 TD=12 TP=6) :\n";
     afficher(uecomp);
 
-    uecomp.ajouterMatiere(reseaux);
+    uecomp.ajoutMatiere(reseaux);
     cout << "\nApres ajout de Reseaux (attendu : CI=3 CM=30 TD=20 TP=10) :\n";
     afficher(uecomp);
 
-    uecomp.ajouterMatiere(vide);
+    uecomp.ajoutMatiere(vide);
     cout << "\nApres ajout de la matiere vide (attendu : inchange) :\n";
     afficher(uecomp);
 
