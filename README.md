@@ -50,4 +50,4 @@ Le diagramme de classes est dans `docs/diagramme_classes.png`.
 | Ibrahima Diallo | `volumeHoraire`, `ue`, mise en place du projet et des tests |
 | Babacar Sylla | `ueSimple` et ses tests |
 | Fatoumata Bailo Sall | `ecue`, `ueComposee` et leurs tests |
-| [Theo Quain] | `ueAChoix` et ses tests |
+| Theo Quain | `ueAChoix` et ses tests |
