@@ -12,12 +12,12 @@ void ueComposee::ajouterMatiere(const ecue& matiere)
 
 volumeHoraire ueComposee::heures() const
 {
-    // On part d'un volume horaire nul, puis on additionne celui de chaque matière.
-    volumeHoraire total;
+
+    volumeHoraire total{0};
 
     for (const ecue& matiere : d_matieres)
     {
-        total = total + matiere.heures();
+        total=total+matiere.heures();
     }
 
     return total;
