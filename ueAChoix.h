@@ -27,6 +27,7 @@ class ueAChoix : public ue
 
     // Maximum par type des heures des UE contenues (0 partout si aucune UE).
     volumeHoraire heures() const override;
+    void accepter(visiteurUE& v) const override;
 
     private:
     std::vector<std::unique_ptr<ue>> d_choix;
