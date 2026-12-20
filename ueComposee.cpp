@@ -1,4 +1,5 @@
 #include "ueComposee.h"
+#include "visiteurUE.h"
 
 ueComposee::ueComposee(const std::string& code, const std::string& intitule, int ects, double coefficient)
     : ue(code, intitule, ects, coefficient)
@@ -21,4 +22,8 @@ volumeHoraire ueComposee::heures() const
     }
 
     return total;
+}
+void ueComposee::accepter(visiteurUE& v) const
+{
+    v.visiter(*this);
 }

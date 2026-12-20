@@ -6,6 +6,8 @@
 #include "ue.h"
 #include "ecue.h"
 #include "volumeHoraire.h"
+#include "ueComposee.h"
+#include "visiteurUE.h"
 
 
 class ueComposee : public ue
@@ -18,6 +20,7 @@ public:
 
     // Somme des volumes horaires de toutes les matières
     volumeHoraire heures() const override;
+    void accepter(visiteurUE& v) const override;
 
 private:
     std::vector<ecue> d_matieres;
