@@ -37,6 +37,10 @@
 		<Unit filename="ecue.cpp" />
 		<Unit filename="ecue.h" />
 		<Unit filename="main.cpp" />
+		<Unit filename="maquette.cpp" />
+		<Unit filename="maquette.h" />
+		<Unit filename="semestre.cpp" />
+		<Unit filename="semestre.h" />
 		<Unit filename="ue.cpp" />
 		<Unit filename="ue.h" />
 		<Unit filename="ueAChoix.cpp" />
