@@ -1,4 +1,5 @@
 #include "ueSimple.h"
+#include "visiteurUE.h"
 
 ueSimple::ueSimple(const std::string& code, const std::string& intitule,
                    int ects, double coefficient, const volumeHoraire& heures) :
@@ -8,4 +9,8 @@ ueSimple::ueSimple(const std::string& code, const std::string& intitule,
 volumeHoraire ueSimple::heures() const
 {
     return d_volumeHoraire;
+}
+void ueSimple::accepter(visiteurUE& v) const
+{
+    v.visiter(*this);
 }

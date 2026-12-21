@@ -1,6 +1,6 @@
 #include "ueAChoix.h"
 #include <cassert>
-
+#include "visiteurUE.h"
 
 ueAChoix::ueAChoix(const std::string& code, const std::string& intitule, int ects, double coefficient):
     ue{code, intitule, ects, coefficient}
@@ -30,4 +30,8 @@ volumeHoraire ueAChoix::heures() const
     for (const auto& u : d_choix)
         resultat = resultat.maximumParType(u->heures());
     return resultat;
+}
+void ueAChoix::accepter(visiteurUE& v) const
+{
+    v.visiter(*this);
 }

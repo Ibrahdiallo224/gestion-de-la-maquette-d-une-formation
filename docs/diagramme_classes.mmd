@@ -1,12 +1,13 @@
 classDiagram
   direction TB
   class application {
-    -afficheur& d_afficheur
     +lancer()
   }
   class maquette {
     -string d_formation
     -semestre d_semestres[2]
+    +formation() string
+    +semestre(numero) semestre
     +ajouterUE(numeroSemestre, ue)
     +retirerUE(numeroSemestre, code)
     +contientUE(numeroSemestre, code) bool
@@ -14,9 +15,13 @@ classDiagram
   class semestre {
     -int d_numero
     -vector~unique_ptr~ue~~ d_ues
+    +numero() int
+    +nombreUE() int
+    +ue(indice) ue
     +ajouterUE(ue)
     +retirerUE(code)
-    +volumeHoraire() volumeHoraire
+    +contientUE(code) bool
+    +heures() volumeHoraire
   }
   class ue {
     <<abstract>>
@@ -24,55 +29,84 @@ classDiagram
     -string d_intitule
     -int d_ects
     -double d_coefficient
-    +volumeHoraire()* volumeHoraire
+    +code() string
+    +intitule() string
+    +ects() int
+    +coefficient() double
+    +heures()* volumeHoraire
+    +accepter(visiteurUE)*
   }
   class ueSimple {
     -volumeHoraire d_volumeHoraire
-    +volumeHoraire() volumeHoraire
+    +heures() volumeHoraire
+    +accepter(visiteurUE)
   }
   class ueComposee {
     -vector~ecue~ d_matieres
     +ajouterMatiere(ecue)
-    +volumeHoraire() volumeHoraire
+    +nombreDeMatieres() int
+    +matiere(indice) ecue
+    +heures() volumeHoraire
+    +accepter(visiteurUE)
   }
   class ueAChoix {
     -vector~unique_ptr~ue~~ d_choix
     +ajouterChoix(ue)
-    +volumeHoraire() volumeHoraire
+    +nombreDeChoix() int
+    +choix(indice) ue
+    +heures() volumeHoraire
+    +accepter(visiteurUE)
   }
   class ecue {
     -string d_intitule
     -double d_coefficient
     -volumeHoraire d_volumeHoraire
+    +intitule() string
+    +coefficient() double
+    +heures() volumeHoraire
   }
   class volumeHoraire {
-    -int d_ci
-    -int d_cm
-    -int d_td
-    -int d_tp
+    -int d_heuresCI
+    -int d_heuresCM
+    -int d_heuresTD
+    -int d_heuresTP
+    +heuresCI() int
+    +heuresCM() int
+    +heuresTD() int
+    +heuresTP() int
     +operator+(volumeHoraire) volumeHoraire
     +maximumParType(volumeHoraire) volumeHoraire
   }
+  class visiteurUE {
+    <<abstract>>
+    +visiter(ueSimple)*
+    +visiter(ueComposee)*
+    +visiter(ueAChoix)*
+  }
   class afficheur {
     <<abstract>>
+    -ostream& d_sortie
+    #sortie() ostream
     +afficher(maquette)*
   }
-  class afficheurTexte {
-    +afficher(maquette)
+  class afficheurTexte
+  class afficheurHTML
+  class sauvegardeMaquette {
+    <<abstract>>
+    -ostream& d_sortie
+    #sortie() ostream
+    +sauvegarder(maquette)*
   }
-  class afficheurHTML {
-    +afficher(maquette)
+  class sauvegardeCSV
+  class chargementMaquette {
+    <<abstract>>
+    +charger(istream)* maquette
   }
-  class lecteurMaquette {
-    +lire(istream) maquette
-  }
-  class ecrivainMaquette {
-    +ecrire(ostream, maquette)
-  }
+  class chargementCSV
   application --> maquette
-  application --> afficheur
-  application ..> lecteurMaquette
-  application ..> ecrivainMaquette
+  application ..> afficheur
+  application ..> sauvegardeMaquette
+  application ..> chargementMaquette
   maquette *-- "2" semestre
   semestre *-- "0..*" ue
   ue <|-- ueSimple
@@ -82,5 +116,10 @@ classDiagram
   ueAChoix *-- "2..*" ue
   ueSimple *-- volumeHoraire
   ecue *-- volumeHoraire
+  ue ..> visiteurUE
+  visiteurUE <|-- afficheur
+  visiteurUE <|-- sauvegardeMaquette
   afficheur <|-- afficheurTexte
   afficheur <|-- afficheurHTML
+  sauvegardeMaquette <|-- sauvegardeCSV
+  chargementMaquette <|-- chargementCSV

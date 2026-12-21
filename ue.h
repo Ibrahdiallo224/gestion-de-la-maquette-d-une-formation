@@ -3,6 +3,7 @@
 
 #include <string>
 #include "volumeHoraire.h"
+class visiteurUE;
 
 /**
  * Unité d'enseignement : classe de base des UE simples, composées et à choix.
@@ -21,6 +22,7 @@ class ue
 
     // Heures de l'UE, calculées différemment selon le type d'UE.
     virtual volumeHoraire heures() const = 0;
+    virtual void accepter(visiteurUE& v) const = 0;
 
     private:
     std::string d_code;
