@@ -12,7 +12,7 @@ public:
      maquette(const std::string& formation);
 
     std::string formation() const;
-    semestre Semestre(int numero) const;
+    const semestre& semestreNumero(int numero) const;
     void ajouterUE(int numeroSemestre, std::unique_ptr<ue> ue);
     void retirerUE(int numeroSemestre, const std::string& code);
     bool contientUE(int numeroSemestre, const std::string& code) const;

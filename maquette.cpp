@@ -3,13 +3,16 @@
 #include "ue.h"
 #include "volumeHoraire.h"
 #include "string"
+#include <cassert>
 
 using namespace std;
 
 maquette::maquette(const std::string& formation)
     : d_formation{formation}
 {
-     d_semestres.reserve(2);
+
+     d_semestres.push_back(semestre{1});
+     d_semestres.push_back(semestre{2});
 }
 
 string maquette::formation() const
@@ -17,11 +20,11 @@ string maquette::formation() const
     return d_formation;
 }
 
-semestre maquette::Semestre(int numero) const
+const semestre& maquette::semestreNumero(int numero) const
 {
-    if (numero == 1 || numero == 2)
+    assert (numero == 1 || numero == 2);
 
-    return semestre{numero};
+    return d_semestres[numero-1];
 
 }
 

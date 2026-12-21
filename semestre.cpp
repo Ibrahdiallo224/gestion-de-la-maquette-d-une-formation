@@ -21,7 +21,7 @@ int semestre::nombreUE() const
     d_ues.size();
 }
 
-const ue& semestre::UE(int indice) const
+ue& semestre::ueNumero(int indice) const
 {
     return *d_ues[indice];
 }

@@ -1,6 +1,12 @@
 #include <iostream>
 #include <string>
 #include "volumeHoraire.h"
+#include "semestre.h"
+#include "maquette.h"
+#include "ue.h"
+#include "memory"
+#include "ueSimple.h"
+
 
 using namespace std;
 void afficher(const std::string& nom, const volumeHoraire& heures)
@@ -11,6 +17,11 @@ void afficher(const std::string& nom, const volumeHoraire& heures)
               << "TD=" << heures.heuresTD() << " "
               << "TP=" << heures.heuresTP() << "\n";
 }
+
+
+
+
+
 
 int main()
 {
