@@ -4,96 +4,101 @@
 #include "volumeHoraire.h"
 using namespace std;
 
-TEST_CASE("Les informations d'une ueComposee sont correctes")
+TEST_CASE("les informations d'une ueComposee sont correctes")
 {
-  ueComposee ueCompose {"UE101", "Informatique", 6, 2.5};
-  SUBCASE("Le code est correct")
-  {
-    string codeObtenu {ueCompose.code()};
-    REQUIRE_EQ(codeObtenu, "UE101");
-  }
-  SUBCASE("L'intitulé est correct")
-  {
-    string intituleObtenu {ueCompose.intitule()};
-    REQUIRE_EQ(intituleObtenu, "Informatique");
-  }
-  SUBCASE("Les ECTS sont corrects")
-  {
-    REQUIRE_EQ(ueCompose.ects(), 6);
-  }
-  SUBCASE("Le coefficient est correct")
-  {
-    REQUIRE_EQ(ueCompose.coefficient(), 2.5);
-  }
+    string code{"UE101"};
+    string intitule{"Informatique"};
+    int ects{6};
+    double coefficient{2.5};
+    ueComposee ueCompose{code, intitule, ects, coefficient};
+
+    SUBCASE("le code est correct")
+    {
+        REQUIRE_EQ(ueCompose.code(), code);
+    }
+    SUBCASE("l'intitule est correct")
+    {
+        REQUIRE_EQ(ueCompose.intitule(), intitule);
+    }
+    SUBCASE("les ECTS sont corrects")
+    {
+        REQUIRE_EQ(ueCompose.ects(), ects);
+    }
+    SUBCASE("le coefficient est correct")
+    {
+        REQUIRE_EQ(ueCompose.coefficient(), coefficient);
+    }
 }
 
-TEST_CASE("Les heures d'une ueComposee sont correctes")
+TEST_CASE("les heures d'une ueComposee sont correctes")
 {
-  SUBCASE("Les heures d'une ueComposee sans matière sont correctes")
-  {
-    ueComposee uecompose {"UE101", "Informatique", 6, 2.5};
-    volumeHoraire heures {uecompose.heures()};
-    const int heuresAttendues {0};
-    REQUIRE_EQ(heures.heuresCI(), heuresAttendues);
-    REQUIRE_EQ(heures.heuresCM(), heuresAttendues);
-    REQUIRE_EQ(heures.heuresTD(), heuresAttendues);
-    REQUIRE_EQ(heures.heuresTP(), heuresAttendues);
-  }
-  SUBCASE("Les heures d'une ueComposee avec une matière sont correctes")
-  {
-    ueComposee uecompose {"UE101", "Informatique", 6, 2.5};
-    uecompose.ajouterMatiere(ecue{"Algorithmique", 1.0, volumeHoraire{1, 2, 3, 4}});
-    volumeHoraire heures {uecompose.heures()};
-    REQUIRE_EQ(heures.heuresCI(), 1);
-    REQUIRE_EQ(heures.heuresCM(), 2);
-    REQUIRE_EQ(heures.heuresTD(), 3);
-    REQUIRE_EQ(heures.heuresTP(), 4);
-  }
-  SUBCASE("Les heures d'une ueComposee avec plusieurs matières sont correctes")
-  {
-    ueComposee uecompose {"UE101", "Informatique", 6, 2.5};
-    uecompose.ajouterMatiere(ecue{"Algorithmique", 1.0, volumeHoraire{1, 10, 12, 6}});
-    uecompose.ajouterMatiere(ecue{"Réseaux", 2.0, volumeHoraire{2, 20, 8, 4}});
-    uecompose.ajouterMatiere(ecue{"Systèmes", 1.0, volumeHoraire{3, 5, 0, 9}});
-    volumeHoraire heures {uecompose.heures()};
-    SUBCASE("Les heures de CI sont correctes")
+    ueComposee ueCompose{"UE101", "Informatique", 6, 2.5};
+
+    int ciAlgo{1}, cmAlgo{10}, tdAlgo{12}, tpAlgo{6};
+    int ciReseaux{2}, cmReseaux{20}, tdReseaux{8}, tpReseaux{4};
+    int ciSystemes{3}, cmSystemes{5}, tdSystemes{0}, tpSystemes{9};
+    volumeHoraire v1{ciAlgo, cmAlgo, tdAlgo, tpAlgo};
+    volumeHoraire v2 {ciReseaux, cmReseaux, tdReseaux, tpReseaux};
+    volumeHoraire v3{ciSystemes, cmSystemes, tdSystemes, tpSystemes};
+    ecue algo{"Algorithmique", 1.0,v1 };
+    ecue reseaux{"Reseaux", 2.0,v2 };
+    ecue systemes{"Systemes", 1.0, v3};
+
+    SUBCASE("sans matiere, toutes les heures sont nulles")
     {
-      REQUIRE_EQ(heures.heuresCI(), 1 + 2 + 3);
+        volumeHoraire heures{ueCompose.heures()};
+        int heuresAttendu{0};
+        REQUIRE_EQ(heures.heuresCI(), heuresAttendu);
+        REQUIRE_EQ(heures.heuresCM(), heuresAttendu);
+        REQUIRE_EQ(heures.heuresTD(), heuresAttendu);
+        REQUIRE_EQ(heures.heuresTP(), heuresAttendu);
     }
-    SUBCASE("Les heures de CM sont correctes")
+    SUBCASE("avec une matiere, les heures sont celles de la matiere")
     {
-      REQUIRE_EQ(heures.heuresCM(), 10 + 20 + 5);
+        ueCompose.ajoutMatiere(algo);
+        volumeHoraire heures{ueCompose.heures()};
+        REQUIRE_EQ(heures.heuresCI(), ciAlgo);
+        REQUIRE_EQ(heures.heuresCM(), cmAlgo);
+        REQUIRE_EQ(heures.heuresTD(), tdAlgo);
+        REQUIRE_EQ(heures.heuresTP(), tpAlgo);
     }
-    SUBCASE("Les heures de TD sont correctes")
+    SUBCASE("avec plusieurs matieres, chaque type d'heure est additionne")
     {
-      REQUIRE_EQ(heures.heuresTD(), 12 + 8 + 0);
+        ueCompose.ajoutMatiere(algo);
+        ueCompose.ajoutMatiere(reseaux);
+        ueCompose.ajoutMatiere(systemes);
+        volumeHoraire heures{ueCompose.heures()};
+        int ciAttendu{ciAlgo + ciReseaux + ciSystemes};
+        int cmAttendu{cmAlgo + cmReseaux + cmSystemes};
+        int tdAttendu{tdAlgo + tdReseaux + tdSystemes};
+        int tpAttendu{tpAlgo + tpReseaux + tpSystemes};
+        REQUIRE_EQ(heures.heuresCI(), ciAttendu);
+        REQUIRE_EQ(heures.heuresCM(), cmAttendu);
+        REQUIRE_EQ(heures.heuresTD(), tdAttendu);
+        REQUIRE_EQ(heures.heuresTP(), tpAttendu);
     }
-    SUBCASE("Les heures de TP sont correctes")
+    SUBCASE("une matiere ajoutee deux fois compte deux fois")
     {
-      REQUIRE_EQ(heures.heuresTP(), 6 + 4 + 9);
+        ueCompose.ajoutMatiere(algo);
+        ueCompose.ajoutMatiere(algo);
+        volumeHoraire heures{ueCompose.heures()};
+        int ciAttendu{ciAlgo + ciAlgo};
+        int cmAttendu{cmAlgo + cmAlgo};
+        int tdAttendu{tdAlgo + tdAlgo};
+        int tpAttendu{tpAlgo + tpAlgo};
+        REQUIRE_EQ(heures.heuresCI(), ciAttendu);
+        REQUIRE_EQ(heures.heuresCM(), cmAttendu);
+        REQUIRE_EQ(heures.heuresTD(), tdAttendu);
+        REQUIRE_EQ(heures.heuresTP(), tpAttendu);
     }
-  }
-  SUBCASE("Une matière ajoutée deux fois compte deux fois")
-  {
-    ueComposee uecompose {"UE101", "Informatique", 6, 2.5};
-    ecue matiere {"Algorithmique", 1.0, volumeHoraire{1, 2, 3, 4}};
-    uecompose.ajouterMatiere(matiere);
-    uecompose.ajouterMatiere(matiere);
-    volumeHoraire heures {uecompose.heures()};
-    REQUIRE_EQ(heures.heuresCI(), 2);
-    REQUIRE_EQ(heures.heuresCM(), 4);
-    REQUIRE_EQ(heures.heuresTD(), 6);
-    REQUIRE_EQ(heures.heuresTP(), 8);
-  }
-  SUBCASE("Les heures sont correctes via une référence vers ue")
-  {
-    ueComposee uecompose {"UE101", "Informatique", 6, 2.5};
-    uecompose.ajouterMatiere(ecue{"Algorithmique", 1.0, volumeHoraire{1, 2, 3, 4}});
-     const ue& base {uecompose};
-    volumeHoraire heures {base.heures()};
-    REQUIRE_EQ(heures.heuresCI(), 1);
-    REQUIRE_EQ(heures.heuresCM(), 2);
-    REQUIRE_EQ(heures.heuresTD(), 3);
-    REQUIRE_EQ(heures.heuresTP(), 4);
-  }
+    SUBCASE("les heures sont les memes via une reference vers ue")
+    {
+        ueCompose.ajoutMatiere(algo);
+        const ue& base{ueCompose};
+        volumeHoraire heures{base.heures()};
+        REQUIRE_EQ(heures.heuresCI(), ciAlgo);
+        REQUIRE_EQ(heures.heuresCM(), cmAlgo);
+        REQUIRE_EQ(heures.heuresTD(), tdAlgo);
+        REQUIRE_EQ(heures.heuresTP(), tpAlgo);
+    }
 }
