@@ -55,7 +55,7 @@ TEST_CASE("les heures d'une ueComposee sont correctes")
     }
     SUBCASE("avec une matiere, les heures sont celles de la matiere")
     {
-        ueCompose.ajoutMatiere(algo);
+        ueCompose.ajouterMatiere(algo);
         volumeHoraire heures{ueCompose.heures()};
         REQUIRE_EQ(heures.heuresCI(), ciAlgo);
         REQUIRE_EQ(heures.heuresCM(), cmAlgo);
@@ -64,9 +64,9 @@ TEST_CASE("les heures d'une ueComposee sont correctes")
     }
     SUBCASE("avec plusieurs matieres, chaque type d'heure est additionne")
     {
-        ueCompose.ajoutMatiere(algo);
-        ueCompose.ajoutMatiere(reseaux);
-        ueCompose.ajoutMatiere(systemes);
+        ueCompose.ajouterMatiere(algo);
+        ueCompose.ajouterMatiere(reseaux);
+        ueCompose.ajouterMatiere(systemes);
         volumeHoraire heures{ueCompose.heures()};
         int ciAttendu{ciAlgo + ciReseaux + ciSystemes};
         int cmAttendu{cmAlgo + cmReseaux + cmSystemes};
@@ -79,8 +79,8 @@ TEST_CASE("les heures d'une ueComposee sont correctes")
     }
     SUBCASE("une matiere ajoutee deux fois compte deux fois")
     {
-        ueCompose.ajoutMatiere(algo);
-        ueCompose.ajoutMatiere(algo);
+        ueCompose.ajouterMatiere(algo);
+        ueCompose.ajouterMatiere(algo);
         volumeHoraire heures{ueCompose.heures()};
         int ciAttendu{ciAlgo + ciAlgo};
         int cmAttendu{cmAlgo + cmAlgo};
@@ -93,7 +93,7 @@ TEST_CASE("les heures d'une ueComposee sont correctes")
     }
     SUBCASE("les heures sont les memes via une reference vers ue")
     {
-        ueCompose.ajoutMatiere(algo);
+        ueCompose.ajouterMatiere(algo);
         const ue& base{ueCompose};
         volumeHoraire heures{base.heures()};
         REQUIRE_EQ(heures.heuresCI(), ciAlgo);
