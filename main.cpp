@@ -18,11 +18,6 @@ void afficher(const std::string& nom, const volumeHoraire& heures)
               << "TP=" << heures.heuresTP() << "\n";
 }
 
-
-
-
-
-
 int main()
 {
 

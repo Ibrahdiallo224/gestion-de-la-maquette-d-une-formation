@@ -30,15 +30,15 @@ const semestre& maquette::semestreNumero(int numero) const
 
 void maquette::ajouterUE(int numeroSemestre, unique_ptr<ue> ue)
 {
-    d_semestres[numeroSemestre].ajouterUE(move(ue));
+    d_semestres[numeroSemestre-1].ajouterUE(move(ue));
 }
 
 void maquette::retirerUE(int numeroSemestre, const std::string& code)
 {
-    d_semestres[numeroSemestre].retirerUE(code);
+    d_semestres[numeroSemestre-1].retirerUE(code);
 }
 
 bool maquette::contientUE(int numeroSemestre, const std::string& code) const
 {
-    return d_semestres[numeroSemestre].contientUE(code);
+    return d_semestres[numeroSemestre-1].contientUE(code);
 }

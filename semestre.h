@@ -13,7 +13,7 @@ public:
 
     int numero() const;
     int nombreUE() const;
-     ue& ueNumero(int indice) const;
+     const ue& ueNumero(int indice) const;
     void ajouterUE(std::unique_ptr<ue> ue);
     void retirerUE(const std::string& code);
     bool contientUE(const std::string& code) const;

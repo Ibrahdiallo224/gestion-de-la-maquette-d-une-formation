@@ -4,6 +4,7 @@
 #include <memory>
 #include <string>
 #include <vector>
+#include <cassert>
 using namespace std;
 
 
@@ -18,11 +19,12 @@ int semestre::numero() const
 
 int semestre::nombreUE() const
 {
-    d_ues.size();
+    return static_cast<int>(d_ues.size());
 }
 
-ue& semestre::ueNumero(int indice) const
+const ue& semestre::ueNumero(int indice) const
 {
+    assert (indice>=0 && indice<nombreUE());
     return *d_ues[indice];
 }
 
