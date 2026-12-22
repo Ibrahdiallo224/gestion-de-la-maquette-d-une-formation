@@ -26,7 +26,7 @@
 		<Unit filename="ecue.cpp" />
 		<Unit filename="ecue.h" />
 		<Unit filename="mainTests.cpp" />
-		<Unit filename="testVolumeHoraire.cpp" />
+		<Unit filename="testUeAChoix.cpp" />
 		<Unit filename="ue.cpp" />
 		<Unit filename="ue.h" />
 		<Unit filename="ueAChoix.cpp" />
