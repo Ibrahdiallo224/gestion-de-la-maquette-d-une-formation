@@ -6,23 +6,25 @@
 #include "ue.h"
 #include "ecue.h"
 #include "volumeHoraire.h"
+#include "visiteurUE.h"
 
-// Une UE composée de plusieurs matières (ECUE).
-// Son volume horaire est la somme des volumes horaires de ses matières.
+
 class ueComposee : public ue
 {
 public:
-    // Construit une UE composée (sans matière au départ).
+
     ueComposee(const std::string& code, const std::string& intitule, int ects, double coefficient);
 
-    // Ajoute une matière à l'UE.
     void ajouterMatiere(const ecue& matiere);
+    int nombreDeMatieres() const;
+    const ecue& matiere(int indice) const;
 
-    // Somme des volumes horaires de toutes les matières.
+    // Somme des volumes horaires de toutes les matières
     volumeHoraire heures() const override;
+    void accepter(visiteurUE& v) const override;
 
 private:
     std::vector<ecue> d_matieres;
 };
 
-#endif // UECOMPOSEE_H
+#endif

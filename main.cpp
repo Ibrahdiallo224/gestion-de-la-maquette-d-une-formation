@@ -1,6 +1,11 @@
 #include <iostream>
 #include <string>
 #include "volumeHoraire.h"
+#include "semestre.h"
+#include "maquette.h"
+#include "ue.h"
+#include "memory"
+#include "ueSimple.h"
 
 
 using namespace std;
@@ -15,6 +20,7 @@ void afficher(const std::string& nom, const volumeHoraire& heures)
 
 int main()
 {
+
     volumeHoraire v{};
     volumeHoraire allemand{0, 10, 20, 0};
     volumeHoraire espagnol{0, 15, 5, 0};
