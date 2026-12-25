@@ -26,7 +26,7 @@ volumeHoraire ueComposee::heures() const
 }
 void ueComposee::accepter(visiteurUE& v) const
 {
-    v.visiter(*this);
+    v.visiterUEComposee(*this);
 }
 
 int ueComposee::nombreDeMatieres() const

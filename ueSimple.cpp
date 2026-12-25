@@ -12,5 +12,5 @@ volumeHoraire ueSimple::heures() const
 }
 void ueSimple::accepter(visiteurUE& v) const
 {
-    v.visiter(*this);
+    v.visiterUESimple(*this);
 }

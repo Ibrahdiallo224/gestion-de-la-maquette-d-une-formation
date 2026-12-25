@@ -39,6 +39,7 @@
 		<Unit filename="main.cpp" />
 		<Unit filename="maquette.cpp" />
 		<Unit filename="maquette.h" />
+		<Unit filename="sauvegardeMaquette.h" />
 		<Unit filename="semestre.cpp" />
 		<Unit filename="semestre.h" />
 		<Unit filename="ue.cpp" />

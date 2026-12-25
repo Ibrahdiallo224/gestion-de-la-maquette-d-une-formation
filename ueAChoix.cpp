@@ -33,5 +33,5 @@ volumeHoraire ueAChoix::heures() const
 }
 void ueAChoix::accepter(visiteurUE& v) const
 {
-    v.visiter(*this);
+    v.visiterUEAChoix(*this);
 }
