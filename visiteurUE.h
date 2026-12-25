@@ -10,9 +10,9 @@ class visiteurUE
     public:
     virtual ~visiteurUE() = default;
 
-    virtual void visiter(const ueSimple& u) = 0;
-    virtual void visiter(const ueComposee& u) = 0;
-    virtual void visiter(const ueAChoix& u) = 0;
+    virtual void visiterUESimple(const ueSimple& u) = 0;
+    virtual void visiterUEComposee(const ueComposee& u) = 0;
+    virtual void visiterUEAChoix(const ueAChoix& u) = 0;
 };
 
 #endif // VISITEURUE_H

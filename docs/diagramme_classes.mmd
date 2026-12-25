@@ -5,9 +5,9 @@ classDiagram
   }
   class maquette {
     -string d_formation
-    -semestre d_semestres[2]
+    -vector~semestre~ d_semestres
     +formation() string
-    +semestre(numero) semestre
+    +semestreNumero(numero) semestre
     +ajouterUE(numeroSemestre, ue)
     +retirerUE(numeroSemestre, code)
     +contientUE(numeroSemestre, code) bool
@@ -17,7 +17,7 @@ classDiagram
     -vector~unique_ptr~ue~~ d_ues
     +numero() int
     +nombreUE() int
-    +ue(indice) ue
+    +ueNumero(indice) ue
     +ajouterUE(ue)
     +retirerUE(code)
     +contientUE(code) bool
@@ -79,25 +79,39 @@ classDiagram
   }
   class visiteurUE {
     <<abstract>>
-    +visiter(ueSimple)*
-    +visiter(ueComposee)*
-    +visiter(ueAChoix)*
+    +visiterUESimple(ueSimple)*
+    +visiterUEComposee(ueComposee)*
+    +visiterUEAChoix(ueAChoix)*
   }
   class afficheur {
     <<abstract>>
-    -ostream& d_sortie
-    #sortie() ostream
     +afficher(maquette)*
   }
-  class afficheurTexte
-  class afficheurHTML
+  class afficheurTexte {
+    -ostream& d_sortie
+    +afficher(maquette)
+    +visiterUESimple(ueSimple)
+    +visiterUEComposee(ueComposee)
+    +visiterUEAChoix(ueAChoix)
+  }
+  class afficheurHTML {
+    -ostream& d_sortie
+    +afficher(maquette)
+    +visiterUESimple(ueSimple)
+    +visiterUEComposee(ueComposee)
+    +visiterUEAChoix(ueAChoix)
+  }
   class sauvegardeMaquette {
     <<abstract>>
-    -ostream& d_sortie
-    #sortie() ostream
     +sauvegarder(maquette)*
   }
-  class sauvegardeCSV
+  class sauvegardeCSV {
+    -ostream& d_sortie
+    +sauvegarder(maquette)
+    +visiterUESimple(ueSimple)
+    +visiterUEComposee(ueComposee)
+    +visiterUEAChoix(ueAChoix)
+  }
   class chargementMaquette {
     <<abstract>>
     +charger(istream)* maquette
