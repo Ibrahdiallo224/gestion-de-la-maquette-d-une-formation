@@ -34,6 +34,9 @@
 			<Add option="-Wall" />
 			<Add option="-fexceptions" />
 		</Compiler>
+		<Unit filename="chargementCSV.cpp" />
+		<Unit filename="chargementCSV.h" />
+		<Unit filename="chargementMaquette.h" />
 		<Unit filename="ecue.cpp" />
 		<Unit filename="ecue.h" />
 		<Unit filename="main.cpp" />
