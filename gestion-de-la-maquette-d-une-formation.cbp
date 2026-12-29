@@ -34,6 +34,8 @@
 			<Add option="-Wall" />
 			<Add option="-fexceptions" />
 		</Compiler>
+		<Unit filename="afficheurHTML.cpp" />
+		<Unit filename="afficheurHTML.h" />
 		<Unit filename="ecue.cpp" />
 		<Unit filename="ecue.h" />
 		<Unit filename="main.cpp" />
