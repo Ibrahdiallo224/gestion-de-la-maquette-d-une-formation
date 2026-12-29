@@ -36,6 +36,9 @@
 		</Compiler>
 		<Unit filename="afficheurHTML.cpp" />
 		<Unit filename="afficheurHTML.h" />
+		<Unit filename="chargementCSV.cpp" />
+		<Unit filename="chargementCSV.h" />
+		<Unit filename="chargementMaquette.h" />
 		<Unit filename="ecue.cpp" />
 		<Unit filename="ecue.h" />
 		<Unit filename="main.cpp" />
