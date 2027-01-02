@@ -16,7 +16,8 @@ class semestre;
  *
  * - Les heures nulles sont laissées vides.
  * - Une UE à choix affiche chacune de ses UE, séparées par une ligne « OU ».
- * - Les UE contenues dans une UE à choix sont décalées vers la droite.
+ * - Les UE contenues dans une UE à choix sont décalées vers la droite,
+ *   sur fond gris et sans gras.
  */
 class afficheurHTML : public afficheur
 {
@@ -41,12 +42,16 @@ private:
     // Décalage de l'intitulé selon la profondeur dans les UE à choix.
     std::string retrait(int niveau) const;
 
+    // Classe CSS des lignes situées dans une UE à choix (fond gris, sans gras).
+    std::string classeDansChoix() const;
+
     std::ostream& d_sortie;
 
-    // Profondeur correspond au nombre d'UE à choix dans lesquelles on se trouve
+    // Profondeur d'imbrication : nombre d'UE à choix dans lesquelles on se trouve
     // pendant l'affichage (0 en dehors de tout choix, 1 pour une UE proposée dans
     // un choix, 2 si ce choix est lui-même dans un autre choix...).
-    // Elle sert uniquement à décaler les intitulés vers la droite (voir retrait).
+    // Elle sert à décaler les intitulés vers la droite (voir retrait) et à repérer
+    // les UE proposées dans un choix (voir classeDansChoix).
     int d_profondeur;
 };
 
